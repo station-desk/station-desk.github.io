@@ -12,7 +12,7 @@ const shifts=new Set();for(const v of station.shifts){const {p25,p50,p75}=v.rout
 for(const tip of station.tips)if(!iso(tip.date)||typeof tip.text!=='string')throw Error('Invalid dated tip.');
 const canWrite=new URL(cfg.site).origin!==new URL(cfg.callerSite).origin;
 man.actions.agentTools=['get_station_facts','typical_block',...(canWrite?['submit_observation']:[])];
-const instruction=hocon.tools[0].instructions.replace(/ Use website_submit_observation only to open a reviewed draft\.$/,'');
-hocon.tools[0].instructions=instruction+(canWrite?' Use website_submit_observation only to open a reviewed draft.':'');
+const instruction=hocon.tools[0].instructions.split(' Use website_submit_observation')[0];
+hocon.tools[0].instructions=instruction+(canWrite?' Use website_submit_observation only for the exact request Open observation form, if the tool is available. Preselect AM unless a shift was specified; the visitor can change it in the window. Never ask for observation details in chat or claim a report was submitted.':'');
 if(!process.argv.includes('--check'))for(const [f,v] of [['agent-manifest.json',man],['station_desk.hocon',hocon]])await writeFile(new URL(f,import.meta.url),JSON.stringify(v,null,2)+'\n');
 const out=spawnSync(process.execPath,[resolve(skill,'scripts/build_network.mjs'),'station_desk.hocon','--manifest','agent-manifest.json',...process.argv.slice(3)],{cwd:root,stdio:'inherit'});process.exitCode=out.status??1;

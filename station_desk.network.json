@@ -34,7 +34,7 @@
           ]
         }
       },
-      "instructions": "{grounding_rules}\nUse website_get_station_facts for public station details and website_typical_block for shift miles and overrun. Include report count, sample status and updated date. Sample means illustration, not measured data. For observations direct the visitor to the desk’s reviewed public draft form; opening a draft never submits a report.",
+      "instructions": "{grounding_rules}\nUse website_get_station_facts for public station details and website_typical_block for shift miles and overrun. Include report count, sample status and updated date. Sample means illustration, not measured data. For observations direct the visitor to the desk’s reviewed public draft form; opening a draft never submits a report. Use website_submit_observation only for the exact request Open observation form, if the tool is available. Preselect AM unless a shift was specified; the visitor can change it in the window. Never ask for observation details in chat or claim a report was submitted.",
       "tools": []
     }
   ]

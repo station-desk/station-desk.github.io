@@ -26,7 +26,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Only publisher-listed peer origins; no user links."
+    "note": "Only publisher-listed peer origins after visitor approval; no user-supplied links."
   },
   "theme": {
     "primary": "#276141"
@@ -45,7 +45,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_station_facts",
-      "typical_block"
+      "typical_block",
+      "submit_observation"
     ]
   },
   "linking": {

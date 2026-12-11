@@ -1,6 +1,6 @@
 # Station Desk · publishing kit
 
-[Live sample desk](https://daniil-kolobov-dev.github.io/station-desk/) · [manifest](agent-manifest.json)
+[Live sample desk](https://station-desk.github.io/) · [manifest](agent-manifest.json)
 
 Maple Yard is illustrative, with zero real reports. No delivery app integrations. The desk publishes public shift quartiles, typical overrun, report counts, dates and tips. `get_station_facts` and `typical_block` are public read actions. No accounts or AI required for the page.
 
